@@ -149,7 +149,7 @@ window.onload = function() {
                             now.getMinutes().toString().padStart(2, '0') + 
                             now.getSeconds().toString().padStart(2, '0');
             
-            const uniqueFileName = `${baseFileName}_VolumeToScratch_${targetMax}_${targetFPS}fps_${year}${month}${date}_${timeStr}.txt`;
+            const uniqueFileName = `${baseFileName} from VolumeToScratch max${targetMax} ${targetFPS}fps ${year}-${month}-${date} ${hours}.${minutes}.${seconds}.txt`;
 
             const blob = new Blob([finalResultText], { type: 'text/plain' });
             const link = document.createElement('a');
