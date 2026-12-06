@@ -19,17 +19,17 @@
 <body>
 
 <div class="box">
-    <h2>🔊 Scratch用 音量データ抽出ツール (Auto-Max 行数統一版)</h2>
-    <p>パラメータを設定し、音楽ファイルを選択して「開始」を押してください。</p>
+    <h2>Geminiに作らせました。</h2>
+    <p>パラメータを設定し、音声ファイルを選択して「開始」を押してください。</p>
     
     <div class="setting-group">
-        <strong>⚙️ 解析パラメータ設定</strong>
+        <strong>パラメータ設定</strong>
         <div class="setting-item">
-            <label>出力フレームレート (FPS):</label>
+            <label>プロジェクトのフレームレート (FPS):</label>
             <input type="number" id="paramFPS" value="30" step="1" min="1" max="250">
         </div>
         <div class="setting-item">
-            <label>Scratchでの目標の最大高さ:</label>
+            <label>出力の最大値:</label>
             <input type="number" id="paramTargetMax" value="100" step="1" min="1">
         </div>
         <div class="setting-item">
@@ -40,12 +40,12 @@
 
     <input type="file" id="audioFile" accept="audio/*"><br>
     
-    <button id="startBtn" class="btn-start">音量データを変換してダウンロード</button>
+    <button id="startBtn" class="btn-start">開始</button>
     
-    <div id="status" style="color: #333;">ファイルを選択してボタンを押してください</div>
+    <div id="status" style="color: #333;">ファイルを選択して「開始」を押してください</div>
     
     <div class="info">
-        ★行数統一アップデート：Visualizerツールと最後のコマの判定基準を完全に統一し、出力ファイルのデータ数が完全に一致するように修正しました。
+        Geminiに作らせました。
     </div>
 </div>
 
@@ -64,24 +64,24 @@ window.onload = function() {
         
         if (!file) {
             statusDiv.style.color = "#c0392b";
-            statusDiv.innerText = "⚠️ エラー：先に音楽ファイルを選んでください！";
+            statusDiv.innerText = "「ファイルを選択」から音楽ファイルを選んでください！！！！！！！！！！";
             return;
         }
 
         startBtn.disabled = true;
         statusDiv.style.color = "#ff6600";
-        statusDiv.innerText = "⏳ 1/4: ファイルデータを読み込み中...";
+        statusDiv.innerText = "1/4: ファイルデータを読み込み中。。。";
 
         try {
             const loadedArrayBuffer = await file.arrayBuffer();
             const baseFileName = file.name.includes('.') ? file.name.split('.').slice(0, -1).join('.') : file.name;
 
-            statusDiv.innerText = "🔍 2/4: 音声をデコード（解析）中...";
+            statusDiv.innerText = "2/4: 音声を解析。。。";
 
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             const audioBuffer = await audioCtx.decodeAudioData(loadedArrayBuffer.slice(0)); 
             
-            statusDiv.innerText = "🔎 3/4: 曲全体の最大音量をスキャン中...";
+            statusDiv.innerText = "3/4: 曲全体の最大音量をスキャン中。。。";
 
             const targetFPS = parseInt(paramFPS.value) || 30;
             let targetMax = parseInt(paramTargetMax.value) || 100;
@@ -123,7 +123,7 @@ window.onload = function() {
                 }
             }
 
-            statusDiv.innerText = "⏳ 4/4: Scratch用のデータに自動調整（ノーマライズ）中...";
+            statusDiv.innerText = "4/4: すらっしゅで隔てる。。。（？）";
 
             let output = [];
             let previousVolume = 0;
@@ -149,7 +149,7 @@ window.onload = function() {
                             now.getMinutes().toString().padStart(2, '0') + 
                             now.getSeconds().toString().padStart(2, '0');
             
-            const uniqueFileName = `${baseFileName}_Volume_AutoMax${targetMax}_${targetFPS}fps_${year}${month}${date}_${timeStr}.txt`;
+            const uniqueFileName = `${baseFileName}_VolumeToScratch_${targetMax}_${targetFPS}fps_${year}${month}${date}_${timeStr}.txt`;
 
             const blob = new Blob([finalResultText], { type: 'text/plain' });
             const link = document.createElement('a');
@@ -160,11 +160,11 @@ window.onload = function() {
             document.body.removeChild(link);
             
             statusDiv.style.color = "#27ae60";
-            statusDiv.innerText = `✅ 変換完了！[ 合計 ${output.length} 行 ] で保存しました！`;
+            statusDiv.innerText = `変換完了、リストにエクスポートしてね。[ 合計 ${output.length} 行 ] で保存しました！`;
         } catch (err) {
             console.error(err);
             statusDiv.style.color = "#c0392b";
-            statusDiv.innerText = "❌ エラー：音声データの解析に失敗しました。";
+            statusDiv.innerText = "音声データの解析に失敗しました。。。";
         } finally {
             startBtn.disabled = false;
         }
