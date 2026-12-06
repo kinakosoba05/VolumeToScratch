@@ -85,7 +85,7 @@ window.onload = function() {
 
             const targetFPS = parseInt(paramFPS.value) || 30;
             let targetMax = parseInt(paramTargetMax.value) || 100;
-            let smoothing = parseFloat(paramSmoothing.value) || 0.6;
+            let smoothing = parseFloat(paramSmoothing.value) || 0;
             
             if (smoothing > 0.95) smoothing = 0.95;
             if (smoothing < 0) smoothing = 0;
@@ -145,9 +145,9 @@ window.onload = function() {
             const year = now.getFullYear();
             const month = (now.getMonth() + 1).toString().padStart(2, '0');
             const date = now.getDate().toString().padStart(2, '0');
-            const timeStr = now.getHours().toString().padStart(2, '0') + 
-                            now.getMinutes().toString().padStart(2, '0') + 
-                            now.getSeconds().toString().padStart(2, '0');
+            const hour = now.getHours().toString().padStart(2, '0');
+            const minute = now.getMinutes().toString().padStart(2, '0');
+            const second = now.getSeconds().toString().padStart(2, '0');
             
             const uniqueFileName = `${baseFileName} from VolumeToScratch max${targetMax} ${targetFPS}fps ${year}-${month}-${date} ${hour}.${minute}.${second}.txt`;
 
